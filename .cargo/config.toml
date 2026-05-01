@@ -1,0 +1,12 @@
+
+
+[build]
+target = "thumbv6m-none-eabi"
+
+[target.'cfg(all(target_arch = "arm", target_os = "none"))']
+runner = "probe-rs run --chip=RP2040" # Cortex-M0 and Cortex-M0+
+
+# rustflags = ["-C", "link-args=-Tlink.x -Tlink-rp.x -Tdefmt.x"]
+
+[env]
+DEFMT_LOG = "debug"
